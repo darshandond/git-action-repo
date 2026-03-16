@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darshan Dodd · DevOps Portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .portfolio-card {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 25px 50px -12px rgba(0,20,40,0.35);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: all 0.3s ease;
+    }
+
+    /* header section — interactive glint */
+    .head {
+      background: #0a1929;
+      background-image: radial-gradient(circle at 30% 20%, rgba(100,180,255,0.15) 0%, transparent 40%);
+      padding: 2.5rem 3rem 2rem 3rem;
+      color: white;
+      position: relative;
+      border-bottom: 4px solid #3b82f6;
+    }
+
+    .head::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(600px circle at var(--x, 0%) var(--y, 0%), rgba(255,255,255,0.08), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    .head:hover::after {
+      opacity: 1;
+    }
+
+    .name-title h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      background: linear-gradient(to right, #fff, #b0d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .name-title .sub {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #9bb9e0;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-info a, .contact-info span {
+      color: #d1e0f5;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: transform 0.2s, color 0.2s;
+      background: rgba(255,255,255,0.03);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-info a:hover {
+      color: white;
+      background: #1e3a5f;
+      transform: scale(1.02);
+      border-color: #3b82f6;
+    }
+
+    .contact-info i {
+      font-size: 1.3rem;
+      color: #60a5fa;
+    }
+
+    .status-pill {
+      background: #1f3a5f;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      border-left: 3px solid #60a5fa;
+      box-shadow: 0 6px 14px rgba(0,30,60,0.4);
+    }
+
+    .status-pill i {
+      color: #38bdf8;
+      margin-right: 0.6rem;
+    }
+
+    /* summary tile */
+    .summary {
+      background: #edf4fe;
+      margin: 2rem 2.5rem 1.5rem 2.5rem;
+      padding: 1.8rem 2.5rem;
+      border-radius: 3rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+      border: 1px solid white;
+      transition: 0.2s;
+    }
+
+    .summary:hover {
+      background: #e5eefd;
+      box-shadow: 0 18px 30px -12px #3b83f65e;
+    }
+
+    .summary p {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: #10345e;
+      font-weight: 450;
+    }
+
+    /* main grid  */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.8rem;
+      padding: 0 2.5rem 2.5rem 2.5rem;
+    }
+
+    /* cards general */
+    .section-card {
+      background: white;
+      border-radius: 2.2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 15px 30px -12px rgba(0,32,64,0.08);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: all 0.25s;
+      height: fit-content;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 38px -15px #1e3a8a4d;
+      border-color: #b1d4fc;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.8rem;
+      font-weight: 650;
+      color: #0b2b4f;
+      margin-bottom: 1.6rem;
+      border-bottom: 3px solid #e4ecf7;
+      padding-bottom: 0.75rem;
+    }
+
+    .card-title i {
+      color: #2563eb;
+      font-size: 2rem;
+      width: 2.4rem;
+    }
+
+    /* experience & project items */
+    .exp-item, .project-item {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-company {
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #0a2a44;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      color: #2563eb;
+      font-size: 1.1rem;
+      margin-left: 0.2rem;
+    }
+
+    .exp-date {
+      background: #e2efff;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0247a3;
+    }
+
+    .exp-desc {
+      margin-top: 0.7rem;
+      padding-left: 0.8rem;
+      border-left: 4px solid #92bdfb;
+    }
+
+    .exp-desc ul {
+      list-style: none;
+    }
+
+    .exp-desc li {
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+      color: #203e5e;
+      display: flex;
+      gap: 0.7rem;
+      align-items: baseline;
+    }
+
+    .exp-desc li i {
+      color: #3b82f6;
+      font-size: 0.9rem;
+      width: 1.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .project-item h3 {
+      font-size: 1.3rem;
+      font-weight: 650;
+      color: #113055;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-item h3 i {
+      color: #f97316;
+      font-size: 1.3rem;
+      margin-right: 0.7rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.8rem 0 0.6rem;
+    }
+
+    .tech-tag {
+      background: #dbeafe;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0247a3;
+      letter-spacing: 0.3px;
+    }
+
+    .project-desc {
+      color: #2a405c;
+      margin-left: 0.2rem;
+      line-height: 1.5;
+    }
+
+    /* SKILLS cloud — interactive */
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill-badge {
+      background: #f0f6ff;
+      border: 1px solid #cbddfa;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #10345e;
+      transition: 0.1s linear;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 5px #d4e2fd;
+    }
+
+    .skill-badge i {
+      color: #2266cc;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .skill-badge:hover {
+      background: #1e3a8a;
+      color: white;
+      transform: scale(1.05) translateY(-2px);
+      border-color: #f0f6ff;
+      box-shadow: 0 14px 18px -8px #142b51;
+    }
+
+    .skill-badge:hover i {
+      color: white;
+    }
+
+    /* education compact */
+    .edu-item {
+      display: flex;
+      gap: 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+      background: #f4f9ff;
+      padding: 1rem 1.3rem;
+      border-radius: 1.8rem;
+      transition: 0.2s;
+    }
+
+    .edu-item:hover {
+      background: #dfebfc;
+    }
+
+    .edu-icon {
+      font-size: 2rem;
+      color: #1565c0;
+    }
+
+    .edu-detail {
+      font-weight: 500;
+    }
+
+    .edu-detail div:first-child {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .edu-date {
+      color: #3f6699;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 950px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .head {
+        padding: 1.8rem 1.8rem;
+      }
+      .name-title h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .badge-contact {
+        flex-direction: column;
+        align-items: start;
+      }
+      .contact-info {
+        flex-direction: column;
+        gap: 0.8rem;
+        width: 100%;
+      }
+      .summary {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      .main-grid {
+        padding: 0 1rem 2rem 1rem;
+      }
+    }
+
+    /* small extras */
+    .print-name {
+      font-feature-settings: "ss02";
+    }
+    .github-corner {
+      font-size: 0.9rem;
+      background: #60a5fa20;
+    }
+    .clickable {
+      cursor: pointer;
+    }
+    .summary i {
+      color: #2563eb;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-card" id="portfolioCard">
+    <!-- header with mouse move effect (interactive) -->
+    <div class="head" id="glintHeader">
+      <div class="name-title">
+        <h1>Darshan Dodd</h1>
+        <div class="sub">
+          <i class="fas fa-cloud"></i> DevOps Engineer 
+          <span style="font-size: 1rem; background: #264a74; padding: 0.2rem 1rem; border-radius: 60px; margin-left: 0.5rem;">#K8s • IaC • GitOps</span>
+        </div>
+      </div>
+      <div class="badge-contact">
+        <div class="contact-info">
+          <a href="mailto:darshdond7@gmail.com"><i class="fas fa-envelope"></i> darshdond7</a>
+          <span><i class="fas fa-phone-alt"></i> +91-9359914257</span>
+          <a href="#"><i class="fab fa-linkedin"></i> darshan-dond</a>
+        </div>
+        <div class="status-pill">
+          <i class="fas fa-bolt"></i> open to opportunities · intern → DevOps
+        </div>
+      </div>
+    </div>
+
+    <!-- summary interactive card -->
+    <div class="summary" onclick="alert('📄 DevOps engineer with AWS, k8s, CI/CD expertise')">
+      <p>
+        <i class="fas fa-quote-left"></i> 
+        DevOps Engineer with hands-on experience in designing and managing scalable cloud infrastructure on AWS. 
+        Skilled in Docker, Kubernetes, Terraform, CI/CD (Jenkins, GitHub Actions), GitOps (ArgoCD), 
+        monitoring (Datadog, CloudWatch) and Linux administration. 
+        Passionate about high-availability and automation.
+      </p>
+    </div>
+
+    <!-- main 2-col layout -->
+    <div class="main-grid">
+      <!-- LEFT column: experience & projects -->
+      <div class="left-col">
+        <!-- Experience section -->
+        <div class="section-card">
+          <div class="card-title"><i class="fas fa-briefcase"></i> Experience</div>
+          
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-company">HisanLabs Pvt. Ltd.</span>
+              <span class="exp-role">DevOps Engineer (Intern)</span>
+              <span class="exp-date"><i class="far fa-calendar-alt"></i> Aug 2025 – Present</span>
+            </div>
+            <div class="exp-desc">
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Designed scalable AWS infra (EC2, S3, RDS, VPC, IAM, CloudWatch) for HA.</li>
+                <li><i class="fas fa-check-circle"></i> IAM roles/policies & Terraform modules (remote state, versioned).</li>
+                <li><i class="fas fa-check-circle"></i> Linux admin (Ubuntu, Amazon Linux); Bash automation (↓70% manual).</li>
+                <li><i class="fas fa-check-circle"></i> Dockerfiles, K8s on EKS (Deployments, HPA, Blue-Green, Ingress).</li>
+                <li><i class="fas fa-check-circle"></i> CI/CD with Jenkins, GitHub Actions; ArgoCD GitOps, S3 artifacts.</li>
+                <li><i class="fas fa-check-circle"></i> Monitoring: Datadog, CloudWatch; structured Git branching.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item" style="margin-top: 2rem;">
+            <div class="exp-header">
+              <span class="exp-company">Aaradhya Electronics PVT LTD</span>
+              <span class="exp-role">Junior Software Developer (Intern)</span>
+              <span class="exp-date"><i class="far fa-calendar-alt"></i> Jan 2025 – Jun 2025</span>
+            </div>
+            <div class="exp-desc">
+              <ul>
+                <li><i class="fas fa-code"></i> E-Portal for SLC (Street Light Controller) – ASP.NET MVC.</li>
+                <li><i class="fas fa-paint-brush"></i> Responsive UI (HTML, CSS, Bootstrap), MySQL integration.</li>
+                <li><i class="fas fa-chart-line"></i> Data dashboards: device health, power failures, consumption.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects section -->
+        <div class="section-card" style="margin-top: 1.5rem;">
+          <div class="card-title"><i class="fas fa-rocket"></i> Projects</div>
+          
+          <div class="project-item">
+            <h3><i class="fab fa-netflix"></i> Netflix Clone – CI/CD with Jenkins</h3>
+            <div class="project-tech">
+              <span class="tech-tag">Jenkins</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub</span><span class="tech-tag">Linux</span>
+            </div>
+            <div class="project-desc">End-to-end pipeline: automated pull from GitHub, build, deploy. GitHub webhooks, reduced deployment time & errors.</div>
+          </div>
+
+          <div class="project-item">
+            <h3><i class="fas fa-cubes"></i> 3-Tier App (Docker + Kubernetes)</h3>
+            <div class="project-tech">
+              <span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes</span><span class="tech-tag">AWS RDS</span><span class="tech-tag">HPA</span>
+            </div>
+            <div class="project-desc">Containerized frontend/backend/db; K8s Deployments, Services, Ingress, HPA (CPU based).</div>
+          </div>
+
+          <div class="project-item">
+            <h3><i class="fas fa-aws"></i> AWS 3-Tier Web App</h3>
+            <div class="project-tech">
+              <span class="tech-tag">EC2</span><span class="tech-tag">S3</span><span class="tech-tag">RDS Aurora</span><span class="tech-tag">ASG</span><span class="tech-tag">Route53</span>
+            </div>
+            <div class="project-desc">Web, app & database layers with Auto Scaling, static content on S3, Aurora HA.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT column: skills, education, extras -->
+      <div class="right-col">
+        <!-- Skills interactive cloud -->
+        <div class="section-card">
+          <div class="card-title"><i class="fas fa-cog"></i> Skills</div>
+          <div class="skills-cloud">
+            <!-- cloud platforms -->
+            <span class="skill-badge"><i class="fab fa-aws"></i> AWS</span>
+            <span class="skill-badge"><i class="fab fa-google"></i> GCP</span>
+            <span class="skill-badge"><i class="fab fa-microsoft"></i> Azure</span>
+            <!-- containers orchestration -->
+            <span class="skill-badge"><i class="fab fa-docker"></i> Docker</span>
+            <span class="skill-badge"><i class="fas fa-dharmachakra"></i> Kubernetes</span>
+            <span class="skill-badge">Amazon EKS</span>
+            <!-- IaC -->
+            <span class="skill-badge"><i class="fas fa-code"></i> Terraform</span>
+            <span class="skill-badge">Maven</span>
+            <!-- monitoring -->
+            <span class="skill-badge"><i class="fas fa-chart-bar"></i> CloudWatch</span>
+            <span class="skill-badge">Datadog</span>
+            <span class="skill-badge">Grafana</span>
+            <span class="skill-badge">Prometheus</span>
+            <!-- scripting -->
+            <span class="skill-badge"><i class="fas fa-terminal"></i> Bash</span>
+            <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-badge">Groovy</span>
+            <!-- CICD / gitops -->
+            <span class="skill-badge"><i class="fas fa-code-branch"></i> Jenkins</span>
+            <span class="skill-badge"><i class="fas fa-play"></i> GitHub Actions</span>
+            <span class="skill-badge">ArgoCD</span>
+            <span class="skill-badge"><i class="fab fa-git-alt"></i> Git/GitHub</span>
+            <!-- OS -->
+            <span class="skill-badge"><i class="fab fa-linux"></i> Linux (Ubuntu, Amazon Linux, CentOS)</span>
+            <!-- programming -->
+            <span class="skill-badge"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-badge"><i class="fas fa-code"></i> HTML/CSS/Bootstrap</span>
+          </div>
+        </div>
+
+        <!-- Education card -->
+        <div class="section-card" style="margin-top: 1.5rem;">
+          <div class="card-title"><i class="fas fa-graduation-cap"></i> Education</div>
+          
+          <div class="edu-item">
+            <div class="edu-icon"><i class="fas fa-university"></i></div>
+            <div class="edu-detail">
+              <div>K.K.Wagh College, Nashik</div>
+              <div>M.Sc. Computer Science (CGPA 7.30)</div>
+              <div class="edu-date">Aug 2023 – Jun 2025</div>
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-icon"><i class="fas fa-school"></i></div>
+            <div class="edu-detail">
+              <div>RNC Arts / NSC Science College</div>
+              <div>B.Sc. Computer Science (CGPA 8.29)</div>
+              <div class="edu-date">Aug 2020 – Jul 2023</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- extra interactive "fun" block - availability / contact quick -->
+        <div class="section-card" style="margin-top: 1.5rem; background: linear-gradient(145deg, #fff, #eaf2ff);" onclick="window.location='mailto:darshdond7@gmail.com'">
+          <div style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+            <i class="fas fa-paper-plane" style="font-size: 2.2rem; color: #1d4ed8;"></i>
+            <div>
+              <div style="font-weight: 700; font-size: 1.2rem;">Let’s connect</div>
+              <div style="color: #1f4172;">darshdond7@gmail.com · +91-9359914257</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- small value: GitOps & tools summary -->
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; justify-content: center;">
+          <span style="background: #d5e6ff; border-radius: 80px; padding: 0.4rem 1.2rem;"><i class="fas fa-check-circle" style="color: #2266cc;"></i> ArgoCD</span>
+          <span style="background: #d5e6ff; border-radius: 80px; padding: 0.4rem 1.2rem;"><i class="fas fa-chart-line"></i> Datadog</span>
+          <span style="background: #d5e6ff; border-radius: 80px; padding: 0.4rem 1.2rem;"><i class="fas fa-cubes"></i> K8s HPA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- interactive glint on header (mouse move) -->
+  <script>
+    (function() {
+      const header = document.getElementById('glintHeader');
+      if(header) {
+        header.addEventListener('mousemove', function(e) {
+          const rect = header.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          header.style.setProperty('--x', x + '%');
+          header.style.setProperty('--y', y + '%');
+        });
+      }
+
+      // extra: click on any skill badge shows name (interactive)
+      const badges = document.querySelectorAll('.skill-badge');
+      badges.forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const text = e.currentTarget.innerText.trim();
+          alert(`✨ Skill selected: ${text}`);
+        });
+      });
+
+      // click on project items to show summary
+      const projItems = document.querySelectorAll('.project-item');
+      projItems.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          const title = item.querySelector('h3')?.innerText || 'project';
+          alert(`🔧 more details about "${title}" – as shown in resume.`);
+        });
+      });
+    })();
+  </script>
+
+  <!-- small style for clickable items -->
+  <style>
+    .project-item, .edu-item, .skill-badge, .status-pill, .summary, .contact-info a {
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .contact-info a, .skill-badge {
+      user-select: none;
+    }
+  </style>
+</body>
+</html>
